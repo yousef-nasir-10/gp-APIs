@@ -18,7 +18,7 @@ const login = async(req, res) => {
 
         } 
 
-        if(await bcrypt.compare(password, user.password)){
+        if(password === user.password){
             const token = jwt.sign(
                 {
                     userID: user.id, 
